@@ -29,7 +29,7 @@ jobs:
           set -euo pipefail
           app=build/Build/Products/Release-iphoneos/KhanaTally.app
           test "$(plutil -extract DTPlatformName raw "$app/Info.plist")" = iphoneos
-          xcrun lipo -verify_arch arm64 "$app/KhanaTally"
+          xcrun lipo "$app/KhanaTally" -verify_arch arm64
           test -s "$app/Meals.js"
           test -d "$app/Metadata.appintents"
           ls -l "$app/Metadata.appintents"
