@@ -1,11 +1,17 @@
 name: iPhone device package
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: Mac host for cross-compiling the iPhone app
+        type: choice
+        options: [macos-26, macos-26-intel]
+        default: macos-26
 permissions:
   contents: read
 jobs:
   package:
-    runs-on: macos-26
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v6
