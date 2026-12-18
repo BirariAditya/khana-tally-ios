@@ -1,0 +1,40 @@
+name: iPhone device package
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: macos-26
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Compile the unsigned iPhone app
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          xcodebuild -project KhanaTally.xcodeproj -scheme KhanaTally \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Check device platform, Siri metadata and food list
+        run: |
+          set -euo pipefail
+          app=build/Build/Products/Release-iphoneos/KhanaTally.app
+          test "$(plutil -extract DTPlatformName raw "$app/Info.plist")" = iphoneos
+          xcrun lipo -verify_arch arm64 "$app/KhanaTally"
+          test -s "$app/Meals.js"
+          test -d "$app/Metadata.appintents"
+          ls -l "$app/Metadata.appintents"
+          mkdir Payload
+          cp -R "$app" Payload/
+          zip -qry KhanaTally-unsigned.ipa Payload
+          unzip -tq KhanaTally-unsigned.ipa
+          shasum -a 256 KhanaTally-unsigned.ipa
+      - uses: actions/upload-artifact@v6
+        with:
+          name: iPhone-unsigned
+          path: KhanaTally-unsigned.ipa
+          retention-days: 7
+          if-no-files-found: error
