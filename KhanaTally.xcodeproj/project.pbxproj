@@ -1,0 +1,440 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		042D6B12EAA940284AB4BB5C /* Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF2BA90A260551385CD9EF71 /* Home.swift */; };
+		50801D6B6D78B6286ACE4AF2 /* Voice.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6BBB9014ABFF08A93E2B51C /* Voice.swift */; };
+		5F309C9C6A4ED95AE356475C /* GPT.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD7B39C7AEA0A2FD0BB15607 /* GPT.swift */; };
+		97C21A33B76320C86BAC798B /* Meals.js in Resources */ = {isa = PBXBuildFile; fileRef = 4AE2E316AB4AD0CC2E833608 /* Meals.js */; };
+		A56D575E8E3B25EE087D379C /* Diary.swift in Sources */ = {isa = PBXBuildFile; fileRef = A81F5E38A176E3416762691A /* Diary.swift */; };
+		B027A328D992FFA2233D390B /* DiaryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF79FBB1A3803A594D2FA6CA /* DiaryTests.swift */; };
+		F2C68906FA117F550E920F2C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2980C3FF6EEF44E528228EA6 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		4370EC892D11E9756ECC6CB1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9683B72D468AFB47177CA943 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0BA868555BB2F6C49974CFD4;
+			remoteInfo = KhanaTally;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		2980C3FF6EEF44E528228EA6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		4AE2E316AB4AD0CC2E833608 /* Meals.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Meals.js; sourceTree = "<group>"; };
+		A81F5E38A176E3416762691A /* Diary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Diary.swift; sourceTree = "<group>"; };
+		C6BBB9014ABFF08A93E2B51C /* Voice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Voice.swift; sourceTree = "<group>"; };
+		CA49C4B50060E57F289C45E4 /* KhanaTallyTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = KhanaTallyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		DD7B39C7AEA0A2FD0BB15607 /* GPT.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GPT.swift; sourceTree = "<group>"; };
+		DF2BA90A260551385CD9EF71 /* Home.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Home.swift; sourceTree = "<group>"; };
+		FE158AF9DDFDD29A6B7B711B /* KhanaTally.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = KhanaTally.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FF79FBB1A3803A594D2FA6CA /* DiaryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiaryTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		82B5767BDF8789B3336C7577 = {
+			isa = PBXGroup;
+			children = (
+				8AB441FF4A3C95E032DF68E5 /* KhanaTally */,
+				D165BE5ABDF60482A4EB6636 /* Tests */,
+				DF14DD89428335F227F819F1 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		8AB441FF4A3C95E032DF68E5 /* KhanaTally */ = {
+			isa = PBXGroup;
+			children = (
+				2980C3FF6EEF44E528228EA6 /* Assets.xcassets */,
+				A81F5E38A176E3416762691A /* Diary.swift */,
+				DD7B39C7AEA0A2FD0BB15607 /* GPT.swift */,
+				DF2BA90A260551385CD9EF71 /* Home.swift */,
+				4AE2E316AB4AD0CC2E833608 /* Meals.js */,
+				C6BBB9014ABFF08A93E2B51C /* Voice.swift */,
+			);
+			path = KhanaTally;
+			sourceTree = "<group>";
+		};
+		D165BE5ABDF60482A4EB6636 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				FF79FBB1A3803A594D2FA6CA /* DiaryTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		DF14DD89428335F227F819F1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FE158AF9DDFDD29A6B7B711B /* KhanaTally.app */,
+				CA49C4B50060E57F289C45E4 /* KhanaTallyTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0BA868555BB2F6C49974CFD4 /* KhanaTally */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3A0696A175728AB1C7535B45 /* Build configuration list for PBXNativeTarget "KhanaTally" */;
+			buildPhases = (
+				2A386F25CE211CD9F191FF63 /* Sources */,
+				F22209BCC53A7D156FDF2534 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KhanaTally;
+			packageProductDependencies = (
+			);
+			productName = KhanaTally;
+			productReference = FE158AF9DDFDD29A6B7B711B /* KhanaTally.app */;
+			productType = "com.apple.product-type.application";
+		};
+		7DB1FFECB97A0D1628F14900 /* KhanaTallyTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E0A6E6A1E393591D7D50CF66 /* Build configuration list for PBXNativeTarget "KhanaTallyTests" */;
+			buildPhases = (
+				2D3E609F7FE96434A592EAC3 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				832182860A279D391D6B6FFE /* PBXTargetDependency */,
+			);
+			name = KhanaTallyTests;
+			packageProductDependencies = (
+			);
+			productName = KhanaTallyTests;
+			productReference = CA49C4B50060E57F289C45E4 /* KhanaTallyTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9683B72D468AFB47177CA943 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					0BA868555BB2F6C49974CFD4 = {
+						DevelopmentTeam = "";
+					};
+					7DB1FFECB97A0D1628F14900 = {
+						DevelopmentTeam = "";
+					};
+				};
+			};
+			buildConfigurationList = 7E298A94725973945EB7B873 /* Build configuration list for PBXProject "KhanaTally" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 82B5767BDF8789B3336C7577;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = DF14DD89428335F227F819F1 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0BA868555BB2F6C49974CFD4 /* KhanaTally */,
+				7DB1FFECB97A0D1628F14900 /* KhanaTallyTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F22209BCC53A7D156FDF2534 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F2C68906FA117F550E920F2C /* Assets.xcassets in Resources */,
+				97C21A33B76320C86BAC798B /* Meals.js in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2A386F25CE211CD9F191FF63 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A56D575E8E3B25EE087D379C /* Diary.swift in Sources */,
+				5F309C9C6A4ED95AE356475C /* GPT.swift in Sources */,
+				042D6B12EAA940284AB4BB5C /* Home.swift in Sources */,
+				50801D6B6D78B6286ACE4AF2 /* Voice.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2D3E609F7FE96434A592EAC3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B027A328D992FFA2233D390B /* DiaryTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		832182860A279D391D6B6FFE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0BA868555BB2F6C49974CFD4 /* KhanaTally */;
+			targetProxy = 4370EC892D11E9756ECC6CB1 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0E3522F7069C32EE3248FC35 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		1E9150B004D9191C63FFD547 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = in.adityabirari.khanatally.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/KhanaTally.app/KhanaTally";
+			};
+			name = Release;
+		};
+		23D24A2B7A04D9198C2CF77A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = in.adityabirari.khanatally.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/KhanaTally.app/KhanaTally";
+			};
+			name = Debug;
+		};
+		35F3E417D08228AC3B49B45D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Support/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Khana Tally";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connect to your paired computer for GPT meal estimates.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = in.adityabirari.khanatally;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		AB82B73A543DA1C7270A4D7B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Support/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Khana Tally";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connect to your paired computer for GPT meal estimates.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = in.adityabirari.khanatally;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E36789407D45A7086BC2AB8C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3A0696A175728AB1C7535B45 /* Build configuration list for PBXNativeTarget "KhanaTally" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AB82B73A543DA1C7270A4D7B /* Debug */,
+				35F3E417D08228AC3B49B45D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7E298A94725973945EB7B873 /* Build configuration list for PBXProject "KhanaTally" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0E3522F7069C32EE3248FC35 /* Debug */,
+				E36789407D45A7086BC2AB8C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E0A6E6A1E393591D7D50CF66 /* Build configuration list for PBXNativeTarget "KhanaTallyTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				23D24A2B7A04D9198C2CF77A /* Debug */,
+				1E9150B004D9191C63FFD547 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 9683B72D468AFB47177CA943 /* Project object */;
+}

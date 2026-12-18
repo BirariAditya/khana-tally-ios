@@ -84,6 +84,13 @@ function pcHandler(apiKey){
     res.setHeader('X-Content-Type-Options','nosniff');
     try{
       if(req.headers.host!=='127.0.0.1:43126') throw Error();
+      if(!apiKey && req.method==='POST' && req.url==='/switch-to-gpt' &&
+         !req.headers.origin && req.headers['x-khana-launch']==='local'){
+        res.setHeader('Connection','close');
+        res.end('OK');
+        req.socket.server.close();
+        return;
+      }
       const file=Object.hasOwn(routes,req.url)&&routes[req.url];
       if(req.method==='GET' && file){
         res.setHeader('Content-Type',file[1]+'; charset=utf-8');
@@ -105,7 +112,14 @@ function pcHandler(apiKey){
 }
 if(require.main===module){
   const apiKey=process.env.OPENAI_API_KEY;
-  http.createServer(pcHandler(apiKey)).listen(43126,'127.0.0.1',()=>console.log('Local app: '+origin));
+  http.createServer(pcHandler(apiKey)).listen(43126,'127.0.0.1',()=>{
+    console.log('Local app: '+origin);
+    if(process.platform==='win32' && process.env.KHANA_OPEN_BROWSER==='yes'){
+      const env={...process.env};
+      delete env.OPENAI_API_KEY;
+      require('node:child_process').spawn('explorer.exe',[origin],{env,windowsHide:true,stdio:'ignore'}).unref();
+    }
+  });
   if(!apiKey) console.log('Standard portions only. Start with an OpenAI API key to enable GPT.');
   if(apiKey && process.argv.includes('--pair')){
     const key=randomBytes(32);
