@@ -14,6 +14,10 @@ Use the same browser and address each time. The browser keeps entries in local s
 
 ## iPhone
 
+This app targets iOS 17 or later. For a Windows device test, open **Actions → iPhone device package → Run workflow** on your own GitHub copy. Download the **iPhone-unsigned** artifact after the job succeeds. Unzip the outer download once to get the IPA. This workflow builds for a physical iPhone and checks for the Siri metadata and offline food list. It does not sign or distribute the build.
+
+An unsigned IPA needs Apple provisioning before it can run. A third-party Windows tool such as [Sideloadly](https://sideloadly.io/) can sign a personal build with an Apple account. Review the tool's requirements and account access before using it. Follow its Windows setup, connect the unlocked iPhone by USB, trust your own computer, select the device, then drag in the IPA and sign locally. A free account requires refreshing the app every seven days. Keep passwords and codes out of GitHub, shell commands and chat. Apple also offers [TestFlight](https://developer.apple.com/testflight/) for signed beta builds through the Apple Developer Program.
+
 Open KhanaTally.xcodeproj with Xcode on a Mac, or generate it with XcodeGen from project.yml. Select the KhanaTally scheme and a simulator. To install on a real iPhone, select your Apple development team in Signing & Capabilities, choose an available bundle ID, select your paired iPhone and run. A simulator zip cannot be installed on an iPhone. [Apple device setup](https://developer.apple.com/documentation/xcode/running-your-app-in-simulator-or-on-a-device)
 
 Open the app once. With Siri enabled, try the following in English.
@@ -35,4 +39,4 @@ GPT is used first when configured. It can be wrong. The app sums individual item
 
 ## Verification
 
-Run `node --test helper/tests.cjs` on Windows. The private GitHub Actions workflow builds on a Mac with an iPhone simulator. Its isolated loopback helper uses simulated model output and no API key. Real Siri voice recognition, local Wi-Fi permissions and a live paid model request require separate checks. See [sources](SOURCES.md) for portion assumptions.
+Run `node --test helper/tests.cjs` on Windows. The iPhone simulator workflow builds on a Mac. Its isolated loopback helper uses simulated model output and no API key. Real Siri voice recognition, local Wi-Fi permissions and a live paid model request require separate checks. See [sources](SOURCES.md) for portion assumptions.
