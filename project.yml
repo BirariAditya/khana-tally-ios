@@ -13,6 +13,22 @@ targets:
   KhanaTally:
     type: application
     platform: iOS
+    info:
+      path: Support/Info.plist
+      properties:
+        CFBundleDisplayName: Khana Tally
+        NSLocalNetworkUsageDescription: Connect to your paired computer for GPT meal estimates.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSExceptionDomains:
+            "192.168.0.0/16":
+              NSExceptionAllowsInsecureHTTPLoads: true
+            "10.0.0.0/8":
+              NSExceptionAllowsInsecureHTTPLoads: true
+            "172.16.0.0/12":
+              NSExceptionAllowsInsecureHTTPLoads: true
+            "127.0.0.1":
+              NSExceptionAllowsInsecureHTTPLoads: true
     sources:
       - path: KhanaTally
         excludes: ["Meals.js"]

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-IN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khana Tally</title>
+<link rel="icon" href="KhanaTally/Assets.xcassets/AppIcon.appiconset/Khana.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#103d33;font:16px/1.45 "Segoe UI",system-ui,sans-serif}main{max-width:620px;margin:auto;padding:24px 22px 55px}
+header,section,.line,form,.row{display:flex;align-items:center;gap:12px}header,section{justify-content:space-between}header{margin-bottom:28px}
+img{border-radius:12px}h1,h2,p{margin:0}h1{letter-spacing:-.8px;font-size:22px}h2{font-size:21px;letter-spacing:-.6px}
+button,input{font:inherit;color:inherit}button{border:none;cursor:pointer;font-weight:600;padding:11px 14px;border-radius:24px;background:#e9ecdf}button:hover{filter:brightness(.92)}button:disabled{opacity:.55;cursor:wait}
+#hero{background:#103d33;color:white;border-radius:30px;padding:26px 28px 22px;position:relative;overflow:hidden}
+#hero h2{font-size:12px;letter-spacing:2.5px;color:#d6f097}#hero small{color:#dbe8db;font-size:14px}
+#total{font-size:clamp(52px,11vw,74px);font-weight:650;letter-spacing:-3px}#unit{color:#d6f097;font-size:22px}
+#wave{position:absolute;bottom:74px;right:7%;height:73px;width:24%;display:flex;align-items:center;justify-content:space-between}
+#wave i{background:#ff9465;width:6%;border-radius:20px}
+#hero footer{border-top:1px solid #ffffff40;padding-top:15px;margin-top:9px;color:#e4efdc;font-size:14px}
+form{background:white;box-shadow:0 3px 15px #1a35200b;padding:8px 9px 8px 18px;border-radius:40px;border:1px solid #e4e2d8;gap:6px;margin:22px 0 8px}
+input{width:100%;border:0;min-width:0;background:transparent}input:focus{outline:0}form:focus-within{outline:2px solid #7f9c74}
+#mic,#go{width:46px;height:46px;flex-shrink:0;padding:0;display:grid;place-items:center}#mic{background:#d6f097}#mic[hidden]{display:none}#go{background:#103d33;color:white;font-size:24px}
+#msg{min-height:36px;font-size:14px;color:#60695e;margin:0 8px 14px}
+#msg.bad{color:#ae361e}#empty{background:#fff;border-radius:24px;padding:22px;margin:18px 0 0}#empty p{color:#60695e;margin:7px 0 16px}#empty button{margin:4px 0;font-size:14px;background:#f9f2e9;color:#993c19;text-align:left}
+.row{padding:19px 0;border-bottom:1px solid #dddcd2;justify-content:space-between}.row strong{white-space:nowrap}.row small{display:block;color:#a84421;font-weight:600;margin-bottom:4px}.row div{flex:1;overflow-wrap:anywhere}.row button{background:transparent;font-size:20px}
+#ask{background:none;color:#a84421;font-size:14px;padding-right:0}details{margin-top:22px;font-size:14px;color:#526159}summary{cursor:pointer;font-weight:600}details p{margin:10px 0}#items{columns:2;line-height:1.9;font-size:13px}#items div{break-inside:avoid}
+@media(max-width:410px){main{padding:18px 14px}#hero{padding:22px}#wave{width:19%}#items{columns:1}}
+</style>
+<main>
+<header><div class="line"><img width="40" height="40" alt="" src="KhanaTally/Assets.xcassets/AppIcon.appiconset/Khana.png"><h1>Khana Tally</h1></div><small id="status">Standard portions</small></header>
+<div id="hero"><section><h2>TODAY</h2><small id="date"></small></section>
+<span id="total">0</span> <span id="unit">kcal</span><div id="wave" aria-hidden="true"></div>
+<footer id="count"></footer></div>
+<form id="form">
+<input id="words" aria-label="Describe a meal or ask for today's total" placeholder="What did you eat?" autocomplete="off" maxlength="350">
+<button type="button" id="mic" aria-label="Speak a meal or ask for today's total" title="Speak">
+<svg width="22" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg></button>
+<button id="go" aria-label="Submit">↑</button></form>
+<p role="status" id="msg">Type a meal or ask “What’s my calorie total today?”</p>
+<section><h2>Meal log</h2><button id="ask">Read today’s total</button></section>
+<div id="list"></div>
+<div id="empty"><h2>Log your first meal</h2><p>Pick an example to edit, then press ↑ to save.</p>
+<button>An apple and two slices of bread</button>
+<button>Two rotis and a katori of dal</button>
+<button>Two idlis and chai</button></div>
+<details><summary>Portions, voice and privacy</summary>
+<p>Windows preview. This browser keeps its own log, separate from the iPhone. Meals are estimates. Your device clock sets breakfast from 5 am, lunch from noon, snacks from 4 pm, dinner from 7 pm and snacks from 11 pm to 5 am.</p>
+<p>Voice input uses your browser’s speech service, which may send audio to its provider. You can also type or press Windows + H in the text box.</p>
+<p id="privacy">GPT is off. Estimates use the food list below. A cup or bowl is 200 ml and a katori is 100 ml. Chai and coffee include milk and sugar.</p>
+<div id="items"></div><p><button id="clear">Erase all local entries</button></p>
+</details>
+</main>
+<script src="KhanaTally/Meals.js"></script>
+<script>
+const el=id=>document.getElementById(id), key='khana.local.v1';
+let busy=false, configured=false, dayShown='', sum=0;
+function message(text,bad=false){el('msg').textContent=text;el('msg').className=bad?'bad':''}
+function read(){return JSON.parse(localStorage.getItem(key)||'[]')}
+function write(data){localStorage.setItem(key,JSON.stringify(data));render()}
+function say(text){message(text);if(window.speechSynthesis){speechSynthesis.cancel();const s=new SpeechSynthesisUtterance(text);s.lang='en-IN';speechSynthesis.speak(s)}}
+function render(){
+ const now=new Date();dayShown=now.toDateString();
+ const rows=read().filter(x=>new Date(x.date).toDateString()===dayShown);
+ sum=rows.reduce((s,r)=>s+r.kcal,0);
+ el('date').textContent=now.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+ el('total').textContent=sum.toLocaleString('en-IN');
+ el('count').textContent='Estimated from '+rows.length+(rows.length===1?' entry':' entries');
+ el('empty').hidden=!!rows.length;
+ el('list').replaceChildren();
+ for(const row of rows){
+  const div=document.createElement('div');div.className='row';
+  const label=document.createElement('div'), small=document.createElement('small'),value=document.createElement('strong'),remove=document.createElement('button');
+  small.textContent=row.meal+' · '+new Date(row.date).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+' · '+row.source;
+  label.append(small,row.label);value.textContent=row.kcal+' kcal';remove.textContent='×';remove.setAttribute('aria-label','Remove '+row.label);
+  remove.onclick=()=>{if(confirm('Remove '+row.label+'?')){write(read().filter(x=>x.id!==row.id));message('Entry removed.')}};
+  div.append(label,value,remove);el('list').append(div);
+ }
+}
+function total(){render();say('You’ve logged about '+sum+' calories today.')}
+el('ask').onclick=total;
+el('clear').onclick=()=>{if(confirm('Delete all entries from this browser?')){write([]);message('Cleared.')}};
+async function submit(){
+ const text=el('words').value.trim(),now=new Date();
+ if(busy||!text)return;
+ if(/^(?:(?:hey )?siri[ ,]+)?(?:what(?:['’]s| is| are)? (?:my |the )?(?:total )?calorie[s]?(?: total)?(?: for)?(?: today)?|(?:todays?|today['’]s) (?:calories|calorie total)|total|how many calories(?: (?:have i (?:eaten|logged)|did i eat))?(?: today)?)(?: in khana tally)?[?.!]*$/i.test(text)){
+  el('words').value='';total();return;
+ }
+ busy=true;el('words').disabled=el('go').disabled=el('mic').disabled=true;
+ try{
+ let result=JSON.parse(Meals.evaluate(text,now.getHours())),source='Standard';
+ if(configured && !/\bbreaks?\b/i.test(text)){
+  message('Estimating with GPT…');
+  const g=await fetch('/estimate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})}).then(r=>r.json()).catch(()=>({error:'offline'}));
+  if(g.items){source='GPT';result={label:g.items.map(i=>i.name).join(', '),kcal:g.items.reduce((s,i)=>s+i.kcal,0),meal:Meals.group(now.getHours())}}
+  else if(g.error==='unclear'){result={error:'Please repeat the whole meal with portions.'}}
+  else {source='Offline fallback';if(result.error)result.error='GPT unavailable. Try a listed food or check the API connection.'}
+ }
+ if(result.error){message('Nothing saved. '+result.error,true);return}
+ write([{date:now.toISOString(),id:crypto.randomUUID(),meal:result.meal,kcal:result.kcal,label:result.label,source},...read()]);
+ el('words').value='';say('Logged '+result.label+' for '+result.meal.toLowerCase()+'. About '+result.kcal+' calories.');
+ }catch{message('Could not save. Check browser storage permissions.',true)}
+ finally{busy=false;el('words').disabled=el('go').disabled=el('mic').disabled=false}
+}
+el('form').onsubmit=e=>{e.preventDefault();submit()};
+for(const b of document.querySelectorAll('#empty button'))b.onclick=()=>{if(!busy){el('words').value=b.textContent;el('words').focus()}};
+const Voice=window.SpeechRecognition||window.webkitSpeechRecognition;
+el('mic').hidden=!Voice;
+el('mic').onclick=()=>{
+ if(!localStorage.getItem('voiceConsent')){
+ if(!confirm('Your browser may send audio to its speech service. Enable voice entry?'))return;
+ localStorage.setItem('voiceConsent','yes')}
+ const r=new Voice();r.lang='en-IN';r.maxAlternatives=1;
+ el('mic').disabled=true;window.speechSynthesis?.cancel();message('Listening…');
+ r.onresult=e=>{el('words').value=e.results[0][0].transcript;submit()};
+ r.onerror=()=>message('No speech captured. Try typing or Windows + H.',true);
+ r.onend=()=>{if(!busy)el('mic').disabled=false};
+ r.start();
+};
+for(const v of [18,32,55,28,65,100,54,38,78,42,24,12]){
+ const i=document.createElement('i');i.style.height=v+'%';el('wave').append(i)
+}
+for(const food of JSON.parse(Meals.catalog())){const line=document.createElement('div');line.textContent=food.name+' · '+food.kcal+' / '+food.unit;el('items').append(line)}
+if(location.protocol==='http:')fetch('/status').then(r=>r.json()).then(s=>{if(s.configured){
+ el('status').textContent='GPT enabled';el('privacy').textContent='Meal descriptions go to OpenAI through your PC. Your diary and total stay in this browser. API charges may apply.';configured=true
+}}).catch(()=>{});
+render();window.addEventListener('storage',render);window.addEventListener('focus',render);
+setInterval(()=>{if(dayShown!==new Date().toDateString()){render();message('A new day has started.')}},10000);
+</script></html>

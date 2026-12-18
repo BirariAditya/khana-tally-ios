@@ -46,7 +46,7 @@ var Meals = (function () {
   }
   unitTokens.set("glasses","glass");
   unitTokens.set("कटोरी","katori"); unitTokens.set("कप","cup"); unitTokens.set("स्लाइस","slice");
-  const separators = new Set(["and","with","plus","aur","और","orwith","&",",","+"]);
+  const separators = new Set(["and","with","plus","aur","और","&",",","+"]);
   function group(hour){
     if(hour>=5 && hour<12) return "Breakfast";
     if(hour>=12 && hour<16) return "Lunch";
@@ -105,6 +105,11 @@ var Meals = (function () {
     let u=item.unit;
     if(u==="piece") u="";
     else if(item.quantity!==1 && !["medium","half cup","¾ cup"].includes(u)) u+=u==="glass"?"es":"s";
+    if(u==="half cup" || u==="¾ cup"){
+      const cups=item.quantity*(u==="half cup"?0.5:0.75);
+      return cups+(cups===1?" cup of ":" cups of ")+item.name.toLowerCase();
+    }
+    if(u && u!=="medium") u+=" of";
     return [item.quantity,u,item.name.toLowerCase()+(item.quantity>1 && ["medium","piece"].includes(item.unit)?"s":"")].filter(Boolean).join(" ");
   }
   function evaluate(input,hour) {

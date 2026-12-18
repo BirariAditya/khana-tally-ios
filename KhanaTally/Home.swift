@@ -60,7 +60,7 @@ struct Home: View {
                         VStack(alignment:.leading,spacing:14) {
                             Image(systemName:"waveform").font(.title).foregroundStyle(clay)
                             Text("“Hey Siri, log food in Khana Tally.”").font(.title3.weight(.semibold))
-                            Text("When Siri asks what you ate, try “two idlis and a cup of chai.”").foregroundStyle(.secondary)
+                            Text("When Siri asks what you ate, try “two idlis and a cup of chai.”").foregroundStyle(pine.opacity(0.78))
                             Divider()
                             Text("“Hey Siri, today’s calories in Khana Tally.”").font(.headline)
                         }.padding(20).frame(maxWidth:.infinity,alignment:.leading).background(.white,in:RoundedRectangle(cornerRadius:22))

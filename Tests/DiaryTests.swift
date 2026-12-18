@@ -32,13 +32,29 @@ final class DiaryTests: XCTestCase {
         XCTAssertEqual(try FoodEngine.estimate("दो रोटी और एक कटोरी दाल",hour:19).kcal,260)
     }
     func testSiriActions() async throws {
-        try await Diary.shared.eraseAll()
+        let before = try await Diary.shared.entries()
         let intent = LogMeal()
         intent.food = "two idlis and a cup of chai"
         _ = try await intent.perform()
         _ = try await TodayTotal().perform()
         let rows = try await Diary.shared.entries()
-        XCTAssertEqual(rows.calories,225)
-        try await Diary.shared.delete(try XCTUnwrap(rows.first?.id))
+        XCTAssertEqual(rows.calories,before.calories + 225)
+        let added = rows.filter { row in !before.contains(where: { $0.id == row.id }) }
+        XCTAssertEqual(added.count,1)
+        try await Diary.shared.delete(try XCTUnwrap(added.first?.id))
+    }
+    func testEncryptedHelper() async throws {
+        #if targetEnvironment(simulator)
+        guard FileManager.default.fileExists(atPath:Bundle.main.path(forResource:"BridgeTest",ofType:"txt") ?? "") else {
+            throw XCTSkip("Only runs against the local CI fixture.")
+        }
+        let code = "127.0.0.1|" + Data(repeating:7,count:32).base64EncodedString()
+        let bridge = try Pairing(code)
+        let hello = try await bridge.request("")
+        XCTAssertTrue(hello.isEmpty)
+        let portions = try await bridge.request("one paneer roll")
+        XCTAssertEqual(portions.first?.kcal, 370)
+        XCTAssertEqual(portions.first?.name, "1 paneer roll")
+        #endif
     }
 }

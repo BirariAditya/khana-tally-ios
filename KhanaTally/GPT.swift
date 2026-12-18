@@ -21,9 +21,13 @@ struct Pairing: Codable {
         let parts = code.trimmingCharacters(in: .whitespacesAndNewlines).components(separatedBy: "|")
         guard parts.count == 2, let data = Data(base64Encoded: parts[1]), data.count == 32 else { throw Problem.code }
         let octets = parts[0].components(separatedBy: ".").compactMap { UInt8($0) }
-        guard octets.count == 4, octets.map({ String($0) }).joined(separator: ".") == parts[0],
-              octets[0] == 10 || (octets[0] == 192 && octets[1] == 168) ||
-                (octets[0] == 172 && (16...31).contains(octets[1])) else { throw Problem.code }
+        guard octets.count == 4, octets.map({ String($0) }).joined(separator: ".") == parts[0] else { throw Problem.code }
+        var allowed = octets[0] == 10 || (octets[0] == 192 && octets[1] == 168) ||
+                (octets[0] == 172 && (16...31).contains(octets[1]))
+        #if DEBUG && targetEnvironment(simulator)
+        allowed = allowed || parts[0] == "127.0.0.1"
+        #endif
+        guard allowed else { throw Problem.code }
         host = parts[0]
         secret = data
     }
